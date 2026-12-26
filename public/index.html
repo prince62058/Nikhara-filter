@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhara: a beauty filter for live video apps</title>
+<meta name="description" content="Nikhara smooths skin, shapes the face and puts on makeup while the camera runs. Build it into your live app for $85 (₹7,900) a month.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700&family=Anek+Kannada:wght@700&family=Anek+Latin:wdth,wght@75..125,100..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main" aria-label="Nikhara, back to the top">nikhara</a>
+  <nav aria-label="Main">
+    <a href="#sliders">Sliders</a>
+    <a href="#included">What you get</a>
+    <a href="#price">Price</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Beauty that keeps up with live video</h1>
+    <p class="lead">Nikhara is a beauty filter you build into your own live app. It smooths skin, shapes the face and puts on makeup while the camera runs.</p>
+    <p class="buy"><a class="button" href="#contact">Get the filter</a> <span>$85 or ₹7,900 a month, everything included</span></p>
+    <fieldset class="faces" id="faces"><legend>Try it on another face</legend></fieldset>
+  </div>
+
+  <div class="mirror" id="mirror">
+    <img id="with" src="img/looks/yellow-glam.webp" width="720" height="1280" alt="A face with the filter on" fetchpriority="high">
+    <img id="without" src="img/looks/yellow-original.webp" width="720" height="1280" alt="The same face without the filter">
+    <span class="tag tag-left">Without</span><span class="tag tag-right" id="with-tag">Glam</span>
+    <span class="line" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <input id="cut" type="range" min="0" max="100" value="50" aria-label="Slide between without and with the filter">
+  </div>
+
+  <fieldset class="looks" id="looks"><legend>Nine looks, one tap each</legend></fieldset>
+</section>
+
+<section class="sliders" id="sliders" aria-labelledby="sliders-title">
+  <div class="wrap">
+    <h2 id="sliders-title">Every change has its own slider</h2>
+    <p class="intro">There are 41, and at zero each one is off. Pick one and move it. You are looking at the filter’s real output at that setting.</p>
+    <div class="bench">
+      <div class="bench-face"><img id="bench-img" width="720" height="900" alt="" loading="lazy"></div>
+      <div class="bench-panel">
+        <p class="bench-name" id="bench-name" aria-hidden="true"></p>
+        <div class="bench-row"><input id="amount" type="range" min="0" max="100" step="10" value="70"><output id="amount-out" for="amount">70</output></div>
+        <fieldset class="swatches" id="swatches" hidden><legend>Lipstick colour</legend></fieldset>
+        <fieldset class="picks" id="picks"><legend class="hidden">Slider</legend></fieldset>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="included" id="included" aria-labelledby="included-title">
+  <div class="wrap">
+    <h2 id="included-title">What you get</h2>
+    <div class="lists">
+      <div>
+        <h3>13 sliders for skin</h3>
+        <ul><li>Smooth skin</li><li>Brighten</li><li>Dark circles</li><li>Even tone</li><li>Rosy</li><li>Glow</li><li>Smile lines</li><li>Bright eyes</li><li>White teeth</li><li>Brightness</li><li>Sharpen</li><li>Clarity</li><li>Skin texture</li></ul>
+      </div>
+      <div class="wide">
+        <h3>18 sliders for face shape</h3>
+        <ul><li>Natural slim</li><li>V face</li><li>Small face</li><li>Narrow face</li><li>Big eyes</li><li>Slim nose</li><li>Jawline</li><li>Cheekbones</li><li>Chin</li><li>Forehead</li><li>Eye corner</li><li>Eye distance</li><li>Brow lift</li><li>Nose bridge</li><li>Nose lift</li><li>Plump lips</li><li>Mouth size</li><li>Smile</li></ul>
+      </div>
+      <div>
+        <h3>10 sliders for makeup</h3>
+        <ul><li>Lipstick, 8 colours</li><li>Blush, 8 colours</li><li>Eyeshadow, 8 colours</li><li>Kajal</li><li>Eyeliner</li><li>Lashes</li><li>Eyebrows</li><li>Contour</li><li>Highlight</li><li>Lip gloss</li></ul>
+      </div>
+    </div>
+    <h3 class="filters-title">24 colour filters, each with its own strength</h3>
+    <ul class="filters" id="filters"></ul>
+  </div>
+</section>
+
+<section class="live" aria-labelledby="live-title">
+  <div class="wrap">
+    <h2 id="live-title">Made for a camera that never stops</h2>
+    <dl>
+      <div><dt>The video stays on the phone</dt><dd>The phone’s own graphics chip draws every picture. No video is sent to us or to anyone else.</dd></div>
+      <div><dt>Makeup stays on the face</dt><dd>The filter follows 478 points on the face, so lipstick stays on the lips when a host turns, laughs or talks.</dd></div>
+      <div><dt>The live goes on</dt><dd>On a slow phone the filter works at a smaller size. If a phone can’t run it at all, the plain camera picture goes out.</dd></div>
+      <div><dt>It fits WebRTC video</dt><dd>Hand it a camera picture as an OpenGL texture and it hands back a finished one. We tested it with LiveKit.</dd></div>
+      <div><dt>It is small</dt><dd>The filter is a 3 MB file for Android 8 and later. It uses Google’s LiteRT to find the face.</dd></div>
+      <div><dt>Your buttons, your words</dt><dd>Your app sets every slider, look and colour from its own screens, at any moment during a live.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="price" id="price" aria-labelledby="price-title">
+  <div class="wrap">
+    <h2 id="price-title"><!-- ₹7,900 = 85 x 92.95, the rate on 26 December 2026 --><span class="big">$85</span> <span class="rupees"><span class="per">or</span> ₹7,900 <span class="per">a month</span></span></h2>
+    <div class="price-side">
+      <p>One price for all 41 sliders, 9 looks and 24 colour filters. Makeup and face shape cost nothing extra.</p>
+      <a class="button" href="#contact">Get the filter</a>
+    </div>
+  </div>
+</section>
+
+<section class="questions" aria-labelledby="questions-title">
+  <div class="wrap">
+    <h2 id="questions-title">Before you ask</h2>
+    <div class="answers">
+      <details><summary>Does it change a host’s skin colour?</summary><p>Only as much as the host wants. The one-tap looks brighten the skin a little, and the Brighten slider takes that back to zero.</p></details>
+      <details><summary>What if two people are on camera?</summary><p>The filter follows the biggest face in the picture. Makeup and face shape go on that face.</p></details>
+      <details><summary>Can hosts switch it off?</summary><p>Yes. Your app can switch it on and off during a live, and the video doesn’t stop.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>Not yet. Today it runs on Android 8 and later.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="about">
+      <h2 id="contact-title">Talk to us</h2>
+      <p class="meaning">In Kannada, <span lang="kn">ನಿಖರ</span> (nikhara) means exact. In Hindi, <span lang="hi">निखार</span> (nikhaar) means glow. We are in Bengaluru, where people speak both, and we wanted a filter that is both.</p>
+      <address id="company"></address>
+    </div>
+    <form id="form" novalidate>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120" data-error="name-error"><p class="error" id="name-error">Enter your name so we know who to answer.</p></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" data-error="email-error"><p class="error" id="email-error">Enter an email address like name@company.com.</p></div>
+      <div class="field"><label for="app">Your app <span>(optional)</span></label><input id="app" name="app" maxlength="200" autocomplete="off"></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required maxlength="4000" data-error="message-error"></textarea><p class="error" id="message-error">Write a few words about what you need.</p></div>
+      <button class="button" type="submit">Send message</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p>The people on this page are AI-made. Everything the filter does to their faces is its real output.</p><p>Nikhara, Bengaluru</p></div></footer>
+</body>
+</html>
