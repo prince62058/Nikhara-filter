@@ -82,8 +82,9 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault(); const bad = fields.filter((f) => !check(f)); if (bad.length) { bad[0].focus(); return; }
   const button = form.querySelector('button'); button.disabled = true; status.textContent = 'Sending…';
   try {
-    const r = await fetch('/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    const body = new URLSearchParams(new FormData(form)); body.set('form-name', 'contact'); // the name Netlify files the message under
+    const r = await fetch('/', { method: 'POST', body });
     if (!r.ok) throw new Error(String(r.status)); form.reset(); fields.forEach((f) => f.removeAttribute('aria-invalid')); status.textContent = 'Message sent. We will answer by email.';
-  } catch { status.textContent = `Message not sent. Check your internet and press Send message again, or write to ${COMPANY.email}.`; }
+  } catch { status.textContent = `Message not sent. Check your internet and press Send message again${COMPANY.draft ? '' : `, or write to ${COMPANY.email}`}.`; }
   button.disabled = false;
 });

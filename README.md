@@ -12,7 +12,10 @@ Plain HTML, CSS and JavaScript with one small Node server. Nothing to install or
 ## On this computer
 `node serve.mjs`, then open http://localhost:5220
 
-## On a server
+## On Netlify
+Connect this repository; `netlify.toml` has the settings. Turn on form detection under Forms once, then deploy again: contact messages show up there.
+
+## On your own server
 With Docker:
 
     docker build -t nikhara-website .

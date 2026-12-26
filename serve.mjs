@@ -17,7 +17,7 @@ const busy = async () => { const now = Math.floor(Date.now() / 60000); if (now !
 async function contact(req, res) {
   let body = '';
   for await (const part of req) { body += part; if (body.length > 20000) { res.writeHead(413).end(); return; } }
-  let m; try { m = JSON.parse(body); } catch { res.writeHead(400).end(); return; }
+  const m = Object.fromEntries(new URLSearchParams(body));
   const row = { at: new Date().toISOString(), name: text(m.name, 120), email: text(m.email, 200), app: text(m.app, 200), message: text(m.message, 4000) };
   if (!row.name || !/^\S+@\S+\.\S+$/.test(row.email) || !row.message) { res.writeHead(422).end(); return; }
   if (await busy()) { res.writeHead(429).end(); return; }
@@ -28,7 +28,7 @@ async function contact(req, res) {
 createServer(async (req, res) => {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (req.method === 'POST' && path === '/contact') return await contact(req, res);
+    if (req.method === 'POST' && path === '/') return await contact(req, res);
     const file = normalize(join(ROOT, path === '/' ? 'index.html' : path));
     if (!file.startsWith(ROOT + sep)) { res.writeHead(404).end(); return; }
     const data = await readFile(file);
